@@ -169,7 +169,7 @@ const Register = () => {
           </h1>
 
           <p className="mt-2 text-sm sm:text-base text-gray-500">
-            Register with Sky Flights
+            Register with Travel Times
           </p>
         </div>
 

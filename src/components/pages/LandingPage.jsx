@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -25,6 +24,9 @@ const LandingPage = () => {
 
     const [travelerOpen, setTravelerOpen] = useState(false);
     const [cabinOpen, setCabinOpen] = useState(false);
+  
+    const MAX_TRAVELERS = 9
+    const [travelerError, setTravelerError] = useState("");
 
     const [traveller, setTraveller] = useState({
     ADULT: 1,
@@ -33,6 +35,7 @@ const LandingPage = () => {
     });
 
     const [cabin, setCabin] = useState("Economy");
+    
 
     const updateTraveler = (type, value) => {
     setTraveller((prev) => ({
@@ -146,42 +149,42 @@ const LandingPage = () => {
 
 
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-900">
+    <div className="min-h-screen bg-slate-50 text-slate-900 selection:bg-sky-100 selection:text-sky-900">
 
       {/* ================= NAVBAR ================= */}
-      <nav className="absolute top-0 left-0 right-0 z-50">
+      <nav className="absolute top-0 left-0 right-0 z-50 border-b border-white/10 bg-slate-950/10 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="h-20 flex items-center justify-between">
 
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2">
-              <div className="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center">
+              <div className="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-lg">
                 <FaPlaneDeparture className="text-white text-xl" />
               </div>
 
-              <span className="text-2xl sm:text-3xl font-bold text-white">
-                Sky Flights
+              <span className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                Travel Times
               </span>
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center gap-8 text-white">
-              <a href="#home" className="hover:text-blue-200 transition">
+            <div className="hidden md:flex items-center gap-8 text-white/90 font-medium">
+              <a href="#home" className="hover:text-sky-200 transition-colors duration-200">
                 Home
               </a>
 
               <a
                 href="#destinations"
-                className="hover:text-blue-200 transition"
+                className="hover:text-sky-200 transition-colors duration-200"
               >
                 Destinations
               </a>
 
-              <a href="#offers" className="hover:text-blue-200 transition">
+              <a href="#offers" className="hover:text-sky-200 transition-colors duration-200">
                 Offers
               </a>
 
-              <a href="#about" className="hover:text-blue-200 transition">
+              <a href="#about" className="hover:text-sky-200 transition-colors duration-200">
                 About
               </a>
             </div>
@@ -190,14 +193,14 @@ const LandingPage = () => {
             <div className="flex items-center gap-2 sm:gap-3">
               <Link
                 to="/login"
-                className="px-3 sm:px-5 py-2 text-sm sm:text-base text-white font-medium border border-white/40 hover:bg-white/10 rounded-lg transition"
+                className="px-3 sm:px-5 py-2 text-sm sm:text-base text-white font-semibold border border-white/25 hover:bg-white/10 hover:border-white/50 rounded-xl transition-all"
               >
                 Login
               </Link>
 
               <Link
                 to="/register"
-                className="px-3 sm:px-5 py-2 text-sm sm:text-base bg-white text-blue-600 font-semibold rounded-lg hover:bg-blue-50 transition"
+                className="px-3 sm:px-5 py-2 text-sm sm:text-base bg-white text-slate-900 font-bold rounded-xl hover:bg-sky-50 transition-all shadow-lg"
               >
                 Sign Up
               </Link>
@@ -223,16 +226,16 @@ const LandingPage = () => {
           bg-no-repeat
         "
         style={{
-          backgroundImage: "url('https://images.financialexpressdigital.com/2026/08/Air-India-long-haul-flights.jpg?w=1200')",
+          backgroundImage: "url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTk-8F6Xl9Jo-VM2dc48EBUmM6LInS2Cix8UYrbkAbcMBjTeCuqJK2I9O6n&s=10')",
         
         }}
       >
 
         {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-black/35" />
+        <div className="absolute inset-0 bg-slate-950/45" />
 
         {/* Blue Overlay */}
-        <div className="absolute inset-0 bg-linear-to-r from-blue-950/70 via-blue-900/30 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-r from-slate-950/85 via-slate-900/45 to-transparent" />
 
         {/* Hero Content */}
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24">
@@ -240,21 +243,20 @@ const LandingPage = () => {
           {/* Hero Text */}
           <div className="text-center text-white max-w-3xl mx-auto">
 
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/30 text-sm mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-sm mb-6 shadow-lg">
               <FaPlaneDeparture />
-              <span>Travel smarter. Fly farther.</span>
+              <span>Plan effortless. Journey endless.</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold leading-tight drop-shadow-lg">
-              Your Journey
-              <span className="block text-blue-200">
-                Starts Here
+            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] drop-shadow-lg">
+              Fly Beyond
+              <span className="block bg-linear-to-r from-sky-200 via-cyan-200 to-white bg-clip-text text-transparent">
+                Boundaries
               </span>
             </h1>
 
-            <p className="mt-5 text-base sm:text-lg lg:text-xl text-white/90 max-w-2xl mx-auto">
-              Discover amazing destinations, compare flight prices,
-              and book your next adventure with ease.
+            <p className="mt-6 text-base sm:text-lg lg:text-xl text-white/85 max-w-2xl mx-auto leading-8">
+                Experience a smarter way to travel with instant confirmation and stress-free booking management.
             </p>
 
           </div>
@@ -262,28 +264,12 @@ const LandingPage = () => {
           {/* ================= SEARCH CARD ================= */}
            <div className="mt-10 w-full max-w-350 mx-auto px-2 sm:px-4">
 
-            <div className="bg-white rounded-2xl sm:rounded-3xl shadow-2xl p-4 sm:p-6">
+            <div className="bg-white/95 backdrop-blur-xl rounded-3xl shadow-[0_25px_70px_-20px_rgba(15,23,42,0.45)] ring-1 ring-white/60 p-4 sm:p-6">
 
                 {/* Trip Type */}
-                <div className="flex flex-wrap gap-5 mb-6">
+                <div className="flex flex-wrap gap-2 mb-6 p-1 bg-slate-100 rounded-2xl w-fit">
 
-                <label className="flex items-center gap-2 cursor-pointer">
-                    <input
-                    type="radio"
-                    name="trip"
-                    value="ROUND_TRIP"
-                    checked={tripType === "ROUND_TRIP"}
-                    onChange={(e) => setTripType(e.target.value)}
-                    className="accent-blue-600"
-                    />
-
-                    <span className="text-sm font-medium">
-                    Round Trip
-                    </span>
-                </label>
-
-
-                <label className="flex items-center gap-2 cursor-pointer">
+                <label className="flex items-center gap-2 cursor-pointer px-4 py-2 rounded-xl hover:bg-white transition-all">
                     <input
                     type="radio"
                     name="trip"
@@ -293,7 +279,7 @@ const LandingPage = () => {
                         setTripType(e.target.value);
                         setReturnDate("");
                     }}
-                    className="accent-blue-600"
+                    className="accent-sky-600"
                     />
 
                     <span className="text-sm font-medium">
@@ -301,15 +287,30 @@ const LandingPage = () => {
                     </span>
                 </label>
 
+                 <label className="flex items-center gap-2 cursor-pointer px-4 py-2 rounded-xl hover:bg-white transition-all">
+                    <input
+                    type="radio"
+                    name="trip"
+                    value="ROUND_TRIP"
+                    checked={tripType === "ROUND_TRIP"}
+                    onChange={(e) => setTripType(e.target.value)}
+                    className="accent-sky-600"
+                    />
 
-                <label className="flex items-center gap-2 cursor-pointer">
+                    <span className="text-sm font-medium">
+                    Round Trip
+                    </span>
+                </label>
+
+
+                <label className="flex items-center gap-2 cursor-pointer px-4 py-2 rounded-xl hover:bg-white transition-all">
                     <input
                     type="radio"
                     name="trip"
                     value="MULTI_CITY"
                     checked={tripType === "MULTI_CITY"}
                     onChange={(e) => setTripType(e.target.value)}
-                    className="accent-blue-600"
+                    className="accent-sky-600"
                     />
 
                     <span className="text-sm font-medium">
@@ -324,9 +325,9 @@ const LandingPage = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
 
                {/* FROM */}
-                <div className="relative border border-gray-200 rounded-xl p-3 hover:border-blue-400 transition">
+                <div className="relative border border-slate-200 bg-slate-50/70 rounded-2xl p-3 hover:border-sky-400 hover:bg-white hover:shadow-md transition-all">
 
-                  <div className="flex items-center gap-2 text-gray-400 text-xs mb-1">
+                  <div className="flex items-center gap-2 text-slate-400 text-[10px] font-bold tracking-widest mb-1">
                     <FaPlaneDeparture />
                     <span>SOURCE</span>
                   </div>
@@ -349,11 +350,12 @@ const LandingPage = () => {
                       bg-transparent
                       text-sm
                       placeholder:text-gray-400
+                      cursor-pointer
                     "
                   />
 
                   {sources && (
-                    <div className="text-xs text-gray-400 mt-1">
+                    <div className="text-xs text-slate-400 mt-1 truncate">
                       {sources.name}
                     </div>
                   )}
@@ -464,6 +466,7 @@ const LandingPage = () => {
                       transition
                       disabled:opacity-40
                       disabled:cursor-not-allowed
+                      cursor-pointer
                     "
                   >
                     ⇄
@@ -473,9 +476,9 @@ const LandingPage = () => {
 
 
                 {/* TO */}
-                <div className="relative border border-gray-200 rounded-xl p-3 hover:border-blue-400 transition">
+                <div className="relative border border-slate-200 bg-slate-50/70 rounded-2xl p-3 hover:border-sky-400 hover:bg-white hover:shadow-md transition-all">
 
-                  <div className="flex items-center gap-2 text-gray-400 text-xs mb-1">
+                  <div className="flex items-center gap-2 text-slate-400 text-[10px] font-bold tracking-widest mb-1">
                     <FaPlaneArrival />
                     <span>DESTINATION</span>
                   </div>
@@ -502,11 +505,12 @@ const LandingPage = () => {
                       bg-transparent
                       text-sm
                       placeholder:text-gray-400
+                      cursor-pointer
                     "
                   />
 
                   {destinations && (
-                    <div className="text-xs text-gray-400 mt-1">
+                    <div className="text-xs text-slate-400 mt-1 truncate">
                       {destinations.name}
                     </div>
                   )}
@@ -590,9 +594,9 @@ const LandingPage = () => {
                 </div>
 
                 {/* Departure */}
-                <div className="border border-gray-200 rounded-xl p-3 hover:border-blue-400 transition">
+                <div className="border border-slate-200 bg-slate-50/70 rounded-2xl p-3 hover:border-sky-400 hover:bg-white hover:shadow-md transition-all">
 
-                <div className="flex items-center gap-2 text-gray-400 text-xs mb-1">
+                <div className="flex items-center gap-2 text-slate-400 text-[10px] font-bold tracking-widest mb-1">
                     <FiCalendar />
                     <span>DEPARTURE</span>
                 </div>
@@ -638,7 +642,7 @@ const LandingPage = () => {
                     }
                   `}
                 >
-                  <div className="flex items-center gap-2 text-gray-400 text-xs mb-1">
+                  <div className="flex items-center gap-2 text-slate-400 text-[10px] font-bold tracking-widest mb-1">
                     <FiCalendar />
                     <span>RETURN</span>
                   </div>
@@ -674,7 +678,7 @@ const LandingPage = () => {
                 <div className="mt-4 flex flex-col sm:flex-row gap-3">
 
                 {/* ================= TRAVELERS ================= */}
-                <div className="relative w-full sm:w-55">
+                <div className="relative w-full sm:w-55 ">
 
                     <button
                     type="button"
@@ -684,14 +688,16 @@ const LandingPage = () => {
                     }}
                     className="w-full h-13 border border-gray-200 rounded-xl px-3 
                                 flex items-center justify-between bg-white
-                                hover:border-blue-400 transition"
+                                hover:border-blue-400 transition
+                                cursor-pointer"
+                                
                     >
                     <div className="flex items-center gap-2">
 
                         <FiUsers className="text-blue-600" size={19} />
 
                         <div className="text-left">
-                        <p className="text-[10px] text-gray-400 uppercase">
+                        <p className="text-[10px] text-gray-400 uppercase ">
                             Travelers
                         </p>
 
@@ -732,12 +738,16 @@ const LandingPage = () => {
 
                             <button
                             type="button"
-                            onClick={() =>
-                                traveller.ADULT > 1 &&
-                                updateTraveler("ADULT", -1)
-                            }
+                            onClick={() =>{
+                              if (traveller.ADULT > 1) {
+                                setTravelerError("");
+                                updateTraveler("ADULT", -1);
+                              }
+                            }}
                             className="w-8 h-8 rounded-full border border-gray-300
-                                        text-lg hover:bg-gray-100 disabled:opacity-40"
+                                        text-lg hover:bg-gray-100 disabled:opacity-40
+                                        cursor-pointer"
+                                        
                             disabled={traveller.ADULT <= 1}
                             >
                             −
@@ -749,11 +759,17 @@ const LandingPage = () => {
 
                             <button
                             type="button"
-                            onClick={() =>
+                            onClick={() =>{
+                              if(totalTravelers >= MAX_TRAVELERS){
+                                setTravelerError("You can select a maximum of 9 travelers");
+                                return;
+                              }
+                              setTravelerError("");
                                 updateTraveler("ADULT", 1)
-                            }
+                            }}
                             className="w-8 h-8 rounded-full border border-gray-300
-                                        text-lg hover:bg-gray-100"
+                                        text-lg hover:bg-gray-100
+                                        cursor-pointer"
                             >
                             +
                             </button>
@@ -763,7 +779,7 @@ const LandingPage = () => {
 
 
                         {/* Children */}
-                        <div className="flex items-center justify-between py-3 border-t">
+                        <div className="flex items-center justify-between py-3 ">
 
                         <div>
                             <p className="font-semibold text-gray-800 text-sm">
@@ -779,12 +795,15 @@ const LandingPage = () => {
 
                             <button
                             type="button"
-                            onClick={() =>
-                                traveller.CHILD > 0 &&
-                                updateTraveler("CHILD", -1)
-                            }
+                            onClick={() =>{
+                              if (traveller.CHILD > 0) {
+                                setTravelerError("");
+                                updateTraveler("CHILD", -1);
+                              }
+                            }}
                             className="w-8 h-8 rounded-full border border-gray-300
-                                        text-lg hover:bg-gray-100 disabled:opacity-40"
+                                        text-lg hover:bg-gray-100 disabled:opacity-40
+                                        cursor-pointer"
                             disabled={traveller.CHILD <= 0}
                             >
                             −
@@ -796,21 +815,29 @@ const LandingPage = () => {
 
                             <button
                             type="button"
-                            onClick={() =>
+                            onClick={() =>{
+                                if(totalTravelers >= MAX_TRAVELERS){
+                                setTravelerError("You can select a maximum of 9 travelers");
+                                return;
+                              }
+                              setTravelerError("");
+                            
                                 updateTraveler("CHILD", 1)
-                            }
+                            }}
                             className="w-8 h-8 rounded-full border border-gray-300
-                                        text-lg hover:bg-gray-100"
+                                        text-lg hover:bg-gray-100
+                                        cursor-pointer"
                             >
                             +
                             </button>
+                            
 
                         </div>
                         </div>
 
 
                         {/* Infants */}
-                        <div className="flex items-center justify-between py-3 border-t">
+                        <div className="flex items-center justify-between py-3 ">
 
                         <div>
                             <p className="font-semibold text-gray-800 text-sm">
@@ -826,12 +853,15 @@ const LandingPage = () => {
 
                             <button
                             type="button"
-                            onClick={() =>
-                                traveller.INFANT > 0 &&
-                                updateTraveler("INFANT", -1)
-                            }
+                            onClick={() => {
+                              if (traveller.INFANT > 0) {
+                                setTravelerError("");
+                                updateTraveler("INFANT", -1);
+                              }
+                            }}
                             className="w-8 h-8 rounded-full border border-gray-300
-                                        text-lg hover:bg-gray-100 disabled:opacity-40"
+                                        text-lg hover:bg-gray-100 disabled:opacity-40
+                                        cursor-pointer"
                             disabled={traveller.INFANT <= 0}
                             >
                             −
@@ -843,17 +873,29 @@ const LandingPage = () => {
 
                             <button
                             type="button"
-                            onClick={() =>
+                            onClick={() =>{
+                                if(totalTravelers >= MAX_TRAVELERS){
+                                setTravelerError("You can select a maximum of 9 travelers");
+                                return;
+                              }
+                              setTravelerError("");
+
                                 updateTraveler("INFANT", 1)
-                            }
+                            }}
                             className="w-8 h-8 rounded-full border border-gray-300
-                                        text-lg hover:bg-gray-100"
+                                        text-lg hover:bg-gray-100
+                                        cursor-pointer"
                             >
                             +
                             </button>
 
                         </div>
                         </div>
+                        {travelerError && (
+                          <p className="mt-2 text-xs text-red-500 text-center">
+                          {travelerError}
+                          </p>
+                        )}
 
 
                         {/* Done */}
@@ -861,7 +903,8 @@ const LandingPage = () => {
                         type="button"
                         onClick={() => setTravelerOpen(false)}
                         className="w-full mt-3 h-9 rounded-lg bg-blue-600
-                                    text-white text-sm font-semibold hover:bg-blue-700"
+                                    text-white text-sm font-semibold hover:bg-blue-700
+                                    cursor-pointer"
                         >
                         Done
                         </button>
@@ -883,7 +926,8 @@ const LandingPage = () => {
                     }}
                     className="w-full h-13 border border-gray-200 rounded-xl px-3
                                 flex items-center justify-between bg-white
-                                hover:border-blue-400 transition"
+                                hover:border-blue-400 transition
+                                cursor-pointer"
                     >
 
                     <div className="text-left">
@@ -927,7 +971,8 @@ const LandingPage = () => {
                             setCabinOpen(false);
                             }}
                             className={`w-full text-left px-4 py-3 text-sm
-                                        hover:bg-blue-50 transition
+                                        hover:bg-amber-50/30 transition-colors duration-200
+                                        cursor-pointer
                                         ${
                                         cabin === cabin
                                             ? "bg-blue-50 text-blue-600 font-semibold"
@@ -961,6 +1006,13 @@ const LandingPage = () => {
                       gap-2
                       transition
                       shadow-lg
+                      cursor-pointer
+                      ml-0
+                      sm:ml-20
+                      md:ml-40
+                      lg:ml-95
+                      
+                      
                       " 
                       onClick={handleSubmit}
                   >
@@ -978,11 +1030,11 @@ const LandingPage = () => {
       </section>
 
       {/* ================= FEATURES ================= */}
-      <section className="py-16 sm:py-20 bg-white">
+      <section className="py-20 sm:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           <div className="text-center max-w-2xl mx-auto">
-            <p className="text-blue-600 font-semibold text-sm uppercase tracking-wider">
+            <p className="text-sky-600 font-bold text-sm uppercase tracking-[0.18em]">
               Why choose Sky Flights?
             </p>
 
@@ -998,8 +1050,8 @@ const LandingPage = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
 
-            <div className="p-6 rounded-2xl bg-blue-50 hover:shadow-lg transition">
-              <div className="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center">
+            <div className="p-7 rounded-3xl bg-linear-to-br from-sky-50 to-white border border-sky-100 hover:-translate-y-1 hover:shadow-xl hover:shadow-sky-100/50 transition-all">
+              <div className="w-12 h-12 rounded-2xl bg-sky-600 text-white flex items-center justify-center shadow-lg shadow-sky-600/20">
                 <FiSearch size={24} />
               </div>
 
@@ -1013,8 +1065,8 @@ const LandingPage = () => {
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-purple-50 hover:shadow-lg transition">
-              <div className="w-12 h-12 rounded-xl bg-purple-600 text-white flex items-center justify-center">
+            <div className="p-7 rounded-3xl bg-linear-to-br from-indigo-50 to-white border border-indigo-100 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-100/50 transition-all">
+              <div className="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-lg shadow-indigo-600/20">
                 <FiCheckCircle size={24} />
               </div>
 
@@ -1028,8 +1080,8 @@ const LandingPage = () => {
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-green-50 hover:shadow-lg transition">
-              <div className="w-12 h-12 rounded-xl bg-green-600 text-white flex items-center justify-center">
+            <div className="p-7 rounded-3xl bg-linear-to-br from-emerald-50 to-white border border-emerald-100 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-100/50 transition-all">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-lg shadow-emerald-600/20">
                 <FiShield size={24} />
               </div>
 
@@ -1050,7 +1102,7 @@ const LandingPage = () => {
       {/* ================= DESTINATIONS ================= */}
       <section
         id="destinations"
-        className="py-16 sm:py-20 bg-gray-50"
+        className="py-20 sm:py-24 bg-slate-50"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -1111,10 +1163,10 @@ const LandingPage = () => {
             ].map((destination) => (
               <div
                 key={destination.city}
-                className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition"
+                className="group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:-translate-y-1 hover:shadow-2xl hover:shadow-slate-300/40 transition-all duration-300"
               >
 
-                <div className="relative h-48 overflow-hidden">
+                <div className="relative h-52 overflow-hidden">
 
                   <img
                     src={destination.image}
@@ -1126,7 +1178,7 @@ const LandingPage = () => {
 
                 </div>
 
-                <div className="p-4">
+                <div className="p-5">
 
                   <h3 className="text-xl font-bold">
                     {destination.city}
@@ -1138,7 +1190,7 @@ const LandingPage = () => {
 
                   <div className="mt-4 flex items-center justify-between">
 
-                    <span className="font-semibold text-blue-600">
+                    <span className="font-bold text-sky-600">
                       {destination.price}
                     </span>
 
@@ -1214,7 +1266,7 @@ const LandingPage = () => {
       {/* ================= FOOTER ================= */}
       <footer
         id="about"
-        className="bg-gray-950 text-gray-400 py-10"
+        className="bg-slate-950 text-slate-400 py-12"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -1223,10 +1275,10 @@ const LandingPage = () => {
             <div>
               <div className="flex items-center gap-2">
 
-                <FaPlaneDeparture className="text-blue-500" />
+                <FaPlaneDeparture className="text-sky-400" />
 
                 <span className="text-2xl font-bold text-white">
-                  Sky Flights
+                  Travel Times
                 </span>
 
               </div>
@@ -1276,7 +1328,7 @@ const LandingPage = () => {
           </div>
 
           <div className="border-t border-gray-800 mt-8 pt-6 text-center text-sm">
-            © 2026 Sky Flights. All rights reserved.
+            © 2026 Travel Times. All rights reserved.
           </div>
 
         </div>

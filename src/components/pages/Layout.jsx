@@ -39,7 +39,7 @@ const Layout = ({ children }) => {
         <div className="h-20 flex items-center px-6 border-b border-gray-200">
           <Link to="/" className="flex items-center">
             <span className="text-3xl font-bold bg-linear-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">
-              Sky Flights
+              Travel Times
             </span>
           </Link>
         </div>
@@ -140,7 +140,7 @@ const Layout = ({ children }) => {
               text-transparent
             "
           >
-            Sky Flights
+            Travel Times
           </span>
 
         </Link>

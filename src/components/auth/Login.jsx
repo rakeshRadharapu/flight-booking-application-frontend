@@ -120,7 +120,7 @@ const Login = () => {
           </h1>
 
           <p className="mt-2 text-sm sm:text-base text-gray-500">
-            Login to Sky Flights
+            Login to Travel Times
           </p>
         </div>
 
